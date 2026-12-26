@@ -39,6 +39,7 @@ jobs:
           mkdir -p dist/linux
           go build -tags production -trimpath -ldflags="-s -w" -o dist/linux/kurocat-humanoid .
           cp README.md dist/linux/README.md
+          cp LICENSE dist/linux/LICENSE
           tar -C dist/linux -czf kurocat-humanoid-linux-amd64.tar.gz .
       - uses: actions/upload-artifact@v4
         with:
@@ -76,6 +77,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist/windows | Out-Null
           go build -tags production -trimpath -ldflags="-s -w -H windowsgui" -o dist/windows/kurocat-humanoid.exe .
           Copy-Item README.md dist/windows/README.md
+          Copy-Item LICENSE dist/windows/LICENSE
           Compress-Archive -Path dist/windows/* -DestinationPath kurocat-humanoid-windows-amd64.zip
       - uses: actions/upload-artifact@v4
         with:

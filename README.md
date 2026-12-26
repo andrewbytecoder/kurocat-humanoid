@@ -49,3 +49,7 @@ wails3 build
 - Wails 3
 - Vue 3
 - Vuetify
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
