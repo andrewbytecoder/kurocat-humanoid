@@ -1,0 +1,217 @@
+:root {
+  color: #eef2ff;
+  background: transparent;
+  font-family: Inter, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: transparent;
+  --wails-draggable: drag;
+  user-select: none;
+}
+
+.pet-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 28%, color-mix(in srgb, var(--mood-accent) 26%, transparent), transparent 28%),
+    linear-gradient(145deg, rgba(20, 28, 49, .92), rgba(8, 12, 24, .96));
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 22px;
+  transition: background .5s ease;
+}
+
+.drag-zone {
+  position: absolute;
+  inset: 0 82% 0 0;
+  z-index: 4;
+  --wails-draggable: drag;
+}
+
+.stage {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 310px;
+  height: 454px;
+  z-index: 2;
+  transform-origin: 50% 100%;
+  animation: breathe 4.2s ease-in-out infinite;
+}
+
+.humanoid {
+  position: absolute;
+  left: 25px;
+  bottom: 8px;
+  width: 260px;
+  height: 430px;
+  filter: drop-shadow(0 18px 20px rgba(5, 8, 18, .35));
+  z-index: 3;
+}
+
+.shadow {
+  position: absolute;
+  left: 70px;
+  bottom: 3px;
+  width: 170px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(3, 7, 16, .55);
+  filter: blur(8px);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--mood-accent) 38%, transparent);
+  border-radius: 50%;
+  opacity: .65;
+  transform: rotate(-18deg);
+}
+
+.orbit-one {
+  left: 18px;
+  bottom: 60px;
+  width: 274px;
+  height: 74px;
+  animation: orbit 8s linear infinite;
+}
+
+.orbit-two {
+  left: 48px;
+  bottom: 88px;
+  width: 214px;
+  height: 52px;
+  opacity: .28;
+  animation: orbit 11s linear reverse infinite;
+}
+
+.control-panel {
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  z-index: 6;
+  width: 182px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: 18px;
+  background: rgba(17, 23, 39, .72);
+  box-shadow: 0 18px 44px rgba(3, 7, 18, .26);
+  backdrop-filter: blur(18px);
+  --wails-draggable: no-drag;
+}
+
+.panel-toggle {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 8;
+  color: rgba(255, 255, 255, .78) !important;
+  --wails-draggable: no-drag;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: #9ba8c1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.panel-head h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  font-family: "Noto Serif CJK SC", serif;
+}
+
+.status-text {
+  min-height: 18px;
+  margin: 12px 0 10px;
+  color: #d4dbea;
+  font-size: 12px;
+}
+
+.mood-row {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.mood-row .v-btn {
+  flex: 1;
+  color: #b9c5d9;
+  --wails-draggable: no-drag;
+}
+
+.mood-row .v-btn.v-btn--active {
+  color: var(--mood-accent);
+  background: color-mix(in srgb, var(--mood-accent) 16%, transparent);
+}
+
+.wave-button {
+  height: 38px !important;
+  color: #111827 !important;
+  background: var(--mood-accent) !important;
+  font-weight: 800;
+  --wails-draggable: no-drag;
+}
+
+.action-wave .arm-right {
+  transform-origin: 178px 166px;
+  animation: wave-arm .34s ease-in-out 4 alternate;
+}
+
+.action-sleep .face {
+  transform: translateY(2px);
+  animation: sleepy 1.2s ease-in-out infinite alternate;
+}
+
+.action-sleep {
+  animation: sleepy-body 3s ease-in-out infinite alternate;
+}
+
+.panel-enter-active, .panel-leave-active { transition: opacity .22s ease, transform .22s ease; }
+.panel-enter-from, .panel-leave-to { opacity: 0; transform: translateX(12px); }
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) rotate(.2deg); }
+  50% { transform: translateY(-5px) rotate(-.2deg); }
+}
+
+@keyframes orbit {
+  to { transform: rotate(342deg); }
+}
+
+@keyframes wave-arm {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-28deg); }
+}
+
+@keyframes sleepy {
+  to { transform: translateY(4px) scaleY(.92); }
+}
+
+@keyframes sleepy-body {
+  to { transform: translateY(8px) rotate(1deg); }
+}

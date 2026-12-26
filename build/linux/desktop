@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Kuro Humanoid
+Comment=A humanoid desktop companion
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/kurocat-humanoid %u
+Terminal=false
+Type=Application
+Icon=kurocat-humanoid
+Categories=Utility;
+StartupWMClass=kurocat-humanoid
+
+ 
